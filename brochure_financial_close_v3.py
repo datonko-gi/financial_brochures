@@ -197,12 +197,12 @@ class ChapterHeader(Flowable):
 
     def wrap(self, aw, ah):
         self.aw = aw
-        return aw, 58*mm
+        return aw, 50*mm
 
     def draw(self):
         c = self.canv
         aw = self.aw
-        h = 54*mm
+        h = 46*mm
         c.setFillColor(GREEN_LT)
         c.rect(0, 0, aw, h, fill=1, stroke=0)
         c.setFillColor(GREEN)
@@ -212,11 +212,11 @@ class ChapterHeader(Flowable):
         c.drawString(12, h - 14, f'CHAPTER {self.number}')
         c.setFillColor(BLACK)
         c.setFont('Helvetica-Bold', 20)
-        c.drawString(12, h - 32, self.title)
+        c.drawString(12, h - 34, self.title)
         if self.subtitle:
             c.setFillColor(GRAY_M)
             c.setFont('Helvetica', 9.5)
-            c.drawString(12, h - 48, self.subtitle)
+            c.drawString(12, h - 46, self.subtitle)
         c.setStrokeColor(GREEN)
         c.setLineWidth(1)
         c.line(0, 0, aw, 0)
@@ -225,14 +225,12 @@ class ChapterHeader(Flowable):
 class GreenCanvas(pdfcanvas.Canvas):
     def __init__(self, *args, **kwargs):
         self._pg = 0
-        self._skip_footer = False
         super().__init__(*args, **kwargs)
 
     def showPage(self):
         self._pg += 1
-        if self._pg > 2 and not self._skip_footer:
+        if self._pg > 2:
             self._draw_footer(self._pg - 2)
-        self._skip_footer = False
         super().showPage()
 
     def save(self):
@@ -248,7 +246,7 @@ class GreenCanvas(pdfcanvas.Canvas):
         c.setFont('Helvetica-Bold', 7.5)
         c.drawString(LM, y, 'VisaNow.AI')
         c.setFont('Helvetica', 7.5)
-        c.drawCentredString(W/2, y, 'AI FOR FINANCIAL CLOSE & REPORTING  ·  2026 ENTERPRISE GUIDE')
+        c.drawCentredString(W/2, y, 'AI FOR FINANCIAL CLOSE & REPORTING  ·  2026 ENTERPRISE GUIDE  ·  visanow.ai')
         c.setFont('Helvetica', 7.5)
         c.drawRightString(W - RM, y, f'Page {display_page}')
 
@@ -436,7 +434,7 @@ class TOCPage(Flowable):
         c.setFillColor(GRAY_M)
         c.setFont('Helvetica', 7.5)
         c.drawString(0, -BM + 3*mm, 'VisaNow.AI')
-        c.drawCentredString(aw/2, -BM + 3*mm, 'AI FOR FINANCIAL CLOSE & REPORTING  ·  2026 ENTERPRISE GUIDE')
+        c.drawCentredString(aw/2, -BM + 3*mm, 'AI FOR FINANCIAL CLOSE & REPORTING  ·  2026 ENTERPRISE GUIDE  ·  visanow.ai')
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -1311,7 +1309,7 @@ def ch03_state_of_close():
     s += [mbt, sp(2)]
     s += [Paragraph('Source: Hackett Group Financial Close Benchmark 2026; Deloitte Finance Operations Survey', ST['caption']), sp(6)]
 
-    adoption_section = [Paragraph('AI Adoption by Close Technology Category — 2026', ST['sec']), rule(), sp(2)]
+    s += [Paragraph('AI Adoption by Close Technology Category — 2026', ST['sec']), rule(), sp(2)]
     adoption_data = [
         [Paragraph('Technology', ST['th']), Paragraph('2022', ST['th_c']),
          Paragraph('2024', ST['th_c']), Paragraph('2026', ST['th_c']),
@@ -1346,9 +1344,8 @@ def ch03_state_of_close():
         ('GRID', (0,0), (-1,-1), 0.3, GRAY_L), ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
         ('ALIGN', (1,1), (-1,-1), 'CENTER'),
     ]))
-    adoption_section += [adt, sp(2)]
-    adoption_section += [Paragraph('Source: Gartner Finance Technology Survey; Forrester Finance Automation Report 2026', ST['caption'])]
-    s += [KeepTogether(adoption_section)]
+    s += [adt, sp(2)]
+    s += [Paragraph('Source: Gartner Finance Technology Survey; Forrester Finance Automation Report 2026', ST['caption'])]
     return s
 
 
@@ -3280,7 +3277,6 @@ class DisclaimerPage(Flowable):
 
     def draw(self):
         c = self.canv
-        c._skip_footer = True
         aw, ah = self.aw, self.ah
 
         c.setFillColor(GRAY_BG)
@@ -3373,7 +3369,6 @@ class BackCoverPage(Flowable):
 
     def draw(self):
         c = self.canv
-        c._skip_footer = True
         aw, ah = self.aw, self.ah
 
         # Dark background
@@ -3451,10 +3446,9 @@ class BackCoverPage(Flowable):
         c.line(-LM, 10*mm - BM, W - RM, 10*mm - BM)
         c.setFillColor(colors.HexColor('#666666'))
         c.setFont('Helvetica', 7.5)
-        c.drawCentredString(aw/2, 7*mm - BM,
-            '© 2026 VisaNow.AI. All rights reserved.')
-        c.drawCentredString(aw/2, 3*mm - BM,
-            'Statistics sourced from Hackett Group, Gartner, Deloitte, and industry research as cited.')
+        c.drawCentredString(aw/2, 4*mm - BM,
+            '© 2026 VisaNow.AI. All rights reserved. Statistics sourced from Hackett Group, '
+            'Gartner, Deloitte, and industry research as cited.')
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
